@@ -8,8 +8,17 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
-record DataSeeder(CategoryRepository categories, ProductRepository products,
-                  AccountRepository accounts) implements CommandLineRunner {
+class DataSeeder implements CommandLineRunner {
+    private final CategoryRepository categories;
+    private final ProductRepository products;
+    private final AccountRepository accounts;
+
+    DataSeeder(CategoryRepository categories, ProductRepository products, AccountRepository accounts) {
+        this.categories = categories;
+        this.products = products;
+        this.accounts = accounts;
+    }
+
     @Override
     @Transactional
     public void run(String... args) {
@@ -39,3 +48,4 @@ record DataSeeder(CategoryRepository categories, ProductRepository products,
         }
     }
 }
+
