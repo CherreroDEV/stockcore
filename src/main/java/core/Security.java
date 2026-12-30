@@ -35,14 +35,16 @@ class Security {
     }
 
     @Bean
-    SecurityFilterChain chain(HttpSecurity http) throws Exception {
+    SecurityFilterChain chain(HttpSecurity http, com.fasterxml.jackson.databind.ObjectMapper mapper) throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/api/auth/register", "/api/auth/login", "/swagger-ui.html",
                     "/swagger-ui/**", "/v3/api-docs/**", "/error").permitAll()
                 .anyRequest().authenticated())
-            .oauth2ResourceServer(o -> o.jwt(j -> {}))
+            .oauth2ResourceServer(o -> o.jwt(j -> {})
+                .authenticationEntryPoint((req, res, ex) -> Errors.unauthorized(res, mapper)))
             .build();
     }
 }
+

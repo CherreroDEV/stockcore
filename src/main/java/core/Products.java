@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RestController
 @RequestMapping("/api/products")
 @Transactional
@@ -105,3 +106,4 @@ class Products {
         products.delete(products.findLockedById(id).orElseThrow(this::missing));
     }
 }
+

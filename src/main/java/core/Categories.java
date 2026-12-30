@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
+@io.swagger.v3.oas.annotations.security.SecurityRequirement(name = "bearer")
 @RestController
 @RequestMapping("/api/categories")
 @Transactional
@@ -52,3 +53,4 @@ class Categories {
         categories.delete(get(id));
     }
 }
+
