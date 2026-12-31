@@ -2,6 +2,10 @@
 
 API de inventario con Java 21, Spring Boot 3, Spring Security, JPA y H2 en memoria.
 
+## Capturas
+
+_Pendientes de añadir._
+
 ## Arranque
 
 Instala el JDK 21 y ejecuta desde la raíz del proyecto. El Maven Wrapper descarga Maven y las dependencias en la primera ejecución.
