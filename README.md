@@ -5,6 +5,7 @@ API de inventario con Java 21, Spring Boot 3, Spring Security, JPA y H2 en memor
 ## Capturas
 
 <img width="962" height="898" alt="image" src="https://github.com/user-attachments/assets/9d367d15-d689-4a7a-b813-4c3a32c63626" />
+<img width="892" height="907" alt="image" src="https://github.com/user-attachments/assets/7e434573-70a4-4e15-8f21-0ed784712e9a" />
 
 
 ## Arranque
